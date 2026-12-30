@@ -41,7 +41,7 @@ def get_dataloaders(
 
     # split indices : 80% train, 20% test
     train_idx, test_idx = train_test_split(
-        indices, targets, test_size=0.20, stratify=targets, random_state=seed
+        indices, test_size=0.20, stratify=targets, random_state=seed
     )
 
     # Choose normalization stats
