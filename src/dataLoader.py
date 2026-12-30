@@ -97,11 +97,11 @@ def get_dataloaders(
     val_loader   = DataLoader(val_dataset,   batch_size=batch_size, shuffle=False, num_workers=0)
     test_loader  = DataLoader(test_dataset,  batch_size=batch_size, shuffle=False, num_workers=0)
 
-    return train_loader, val_loader, test_loader, base_dataset.classes
+    return train_loader, val_loader, test_loader, base_dataset.classes, mean, std
 
 
 # Only runs when you execute `python loadDataset.py` directly
 if __name__ == "__main__":
-    train_loader, val_loader, test_loader, classes = get_dataloaders()
+    train_loader, val_loader, test_loader, classes, mean, std = get_dataloaders()
     print(f"Classes: {classes}")
     print(f"Batches -> Train: {len(train_loader)} | Val: {len(val_loader)} | Test: {len(test_loader)}")
