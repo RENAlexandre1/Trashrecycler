@@ -39,12 +39,9 @@ def get_dataloaders(
     targets = base_dataset.targets
     indices = list(range(len(base_dataset)))
 
-    # split indices : 70% train, 15% val, 15% test
-    train_idx, temp_idx, _, temp_targets = train_test_split(
-        indices, targets, test_size=0.30, stratify=targets, random_state=seed
-    )
-    val_idx, test_idx = train_test_split(
-        temp_idx, test_size=0.50, stratify=temp_targets, random_state=seed
+    # split indices : 80% train, 20% test
+    train_idx, test_idx = train_test_split(
+        indices, targets, test_size=0.20, stratify=targets, random_state=seed
     )
 
     # Choose normalization stats
@@ -91,18 +88,16 @@ def get_dataloaders(
 
     # Create datasets & DataLoaders
     train_dataset = TransformSubset(base_dataset, train_idx, transform=train_transform)
-    val_dataset   = TransformSubset(base_dataset, val_idx,   transform=eval_transform)
     test_dataset  = TransformSubset(base_dataset, test_idx,  transform=eval_transform)
 
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True,  num_workers=0)
-    val_loader   = DataLoader(val_dataset,   batch_size=batch_size, shuffle=False, num_workers=0)
     test_loader  = DataLoader(test_dataset,  batch_size=batch_size, shuffle=False, num_workers=0)
 
-    return train_loader, val_loader, test_loader, base_dataset.classes, mean, std
+    return train_loader, test_loader, base_dataset.classes, mean, std
 
 
 # Only runs when you execute `python loadDataset.py` directly
 if __name__ == "__main__":
-    train_loader, val_loader, test_loader, classes, mean, std = get_dataloaders()
+    train_loader, test_loader, classes, mean, std = get_dataloaders()
     print(f"Classes: {classes}")
-    print(f"Batches -> Train: {len(train_loader)} | Val: {len(val_loader)} | Test: {len(test_loader)}")
+    print(f"Batches -> Train: {len(train_loader)} | Test: {len(test_loader)}")
