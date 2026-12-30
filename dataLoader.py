@@ -3,7 +3,7 @@ from torch.utils.data import DataLoader, Dataset, Subset
 from torchvision import datasets, transforms
 from sklearn.model_selection import train_test_split
 
-DATA_DIR = "C:/Users/ralex/Desktop/ProjectTrash/dataset"
+DATA_DIR = "path/to/database"
 IMG_SIZE = (384, 512) # (224, 224) if fine-tuning
 BATCH_SIZE = 32
 SEED = 42
