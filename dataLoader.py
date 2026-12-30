@@ -8,12 +8,6 @@ IMG_SIZE = (384, 512) # (224, 224) if fine-tuning
 BATCH_SIZE = 32
 SEED = 42
 
-import torch
-from torch.utils.data import DataLoader, Dataset, Subset
-from torchvision import datasets, transforms
-from sklearn.model_selection import train_test_split
-
-
 class TransformSubset(Dataset):
     def __init__(self, dataset, indices, transform=None):
         self.dataset = dataset
