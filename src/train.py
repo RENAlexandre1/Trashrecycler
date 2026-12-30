@@ -17,7 +17,7 @@ def main():
     BATCH_SIZE = 32
     LEARNING_RATE = 0.001
 
-    train_loader, val_loader, test_loader, class_names = get_dataloaders(
+    train_loader, val_loader, test_loader, class_names, mean, std = get_dataloaders(
         batch_size=BATCH_SIZE,
         use_imagenet_stats=False,  # False since we are training from scratch
     )
@@ -116,9 +116,18 @@ def main():
     print(f"\n--- Final Test Results ---")
     print(f"Test Loss: {test_loss:.4f} | Test Accuracy: {test_acc:.2f}%")
 
-    # Save trained weights
-    torch.save(model.state_dict(), "simple_convnet.pth")
-    print("Model saved to simple_convnet.pth")
+    # Save complete checkpoint for later use
+    checkpoint = {
+        "model_state_dict": model.state_dict(),
+        "class_names": class_names,
+        "num_classes": num_classes,
+        "img_size": (384, 512),
+        # Match what you used during training (ImageNet stats if use_imagenet_stats=True)
+        "mean": mean,
+        "std": std,
+    }
+    torch.save(checkpoint, "simple_convnet_checkpoint.pth")
+    print("Full checkpoint saved to simple_convnet_checkpoint.pth")
 
     # 7. Plot Error (Loss) and Correct (Accuracy) Graphs
     epochs_range = range(1, EPOCHS + 1)
