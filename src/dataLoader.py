@@ -4,7 +4,8 @@ from torch.utils.data import DataLoader, Dataset, Subset
 from torchvision import datasets, transforms
 from sklearn.model_selection import train_test_split
 
-baseDirectory = os.path.dirname(os.path.abspath(__file__))
+src_dir = os.path.dirname(os.path.abspath(__file__))
+baseDirectory = os.path.dirname(src_dir)
 DATA_DIR = os.path.join(baseDirectory, "dataset") 
 IMG_SIZE = (384, 512) # (224, 224) if fine-tuning
 BATCH_SIZE = 32
